@@ -229,6 +229,18 @@ getAge('29901150101234', new Date('2026-01-15')); // 27
 getAge('29902300101234'); // null (Feb 30)
 ```
 
+### `isFemale(id: string): boolean | null`
+
+Returns `true` when the ID holder is female and `false` when male (built on `getGender`), or `null` instead of throwing when the ID is invalid.
+
+```ts
+import { isFemale } from '@mohmad-dev/egypt-id-js';
+
+isFemale('29901150101244'); // true
+isFemale('29901150101234'); // false
+isFemale('invalid'); // null
+```
+
 ### `getGender(id: string, referenceDate?: Date): EgyptIdGender | null`
 
 Returns `'male'` or `'female'` based on digit 13 of a valid Egyptian National ID, or `null` instead of throwing when the ID is invalid. Built on `tryParseEgyptId`, so it applies the same normalization and validation rules.

@@ -331,6 +331,12 @@ export function getGender(
   return tryParseEgyptId(nationalId, referenceDate)?.gender ?? null;
 }
 
+/** Return `true` when the ID holder is female, `false` when male, or `null` for invalid IDs. */
+export function isFemale(nationalId: string): boolean | null {
+  const gender = getGender(nationalId);
+  return gender === null ? null : gender === 'female';
+}
+
 /**
  * Return whether the person encoded in an Egyptian National ID is at least
  * `minAge` full years old (default `18`) as of `referenceDate`, or `null`
