@@ -212,6 +212,21 @@ export function getBirthDay(nationalId: string): number | null {
   return birthDate ? Number.parseInt(birthDate.slice(8, 10), 10) : null;
 }
 
+export type EgyptIdBirthSeason = 'winter' | 'spring' | 'summer' | 'autumn';
+
+/**
+ * Return the season of birth from the birth month (December to February is
+ * winter, then spring, summer and autumn in threes), or `null` for invalid IDs.
+ */
+export function getBirthSeason(nationalId: string): EgyptIdBirthSeason | null {
+  const month = getBirthMonth(nationalId);
+  if (month === null) return null;
+  if (month === 12 || month <= 2) return 'winter';
+  if (month <= 5) return 'spring';
+  if (month <= 8) return 'summer';
+  return 'autumn';
+}
+
 /**
  * Count UTC calendar days until the next birthday, or return `null` for
  * invalid IDs or reference dates. February 29 is observed on March 1 in
