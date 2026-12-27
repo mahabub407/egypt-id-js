@@ -156,6 +156,17 @@ getBirthQuarter('29901150101234'); // 1
 getBirthQuarter('invalid'); // null
 ```
 
+### `getBirthWeekday(id: string): number | null`
+
+Returns the weekday of birth as a number from `0` (Sunday) to `6` (Saturday), as `Date.getUTCDay()` counts, or `null` for an invalid ID.
+
+```ts
+import { getBirthWeekday } from '@mohmad-dev/egypt-id-js';
+
+getBirthWeekday('29005170101234'); // 4 (Thursday, 1990-05-17)
+getBirthWeekday('invalid'); // null
+```
+
 ### `getBirthDay(id: string): number | null`
 
 Returns the day of the month of birth, from 1 to 31, or `null` for an invalid ID.

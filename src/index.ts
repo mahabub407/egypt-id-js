@@ -7,6 +7,7 @@ export {
   getBirthDay,
   getBirthMonth,
   getBirthQuarter,
+  getBirthWeekday,
   getBirthYear,
   getDaysUntilNextBirthday,
   getGender,

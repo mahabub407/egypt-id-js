@@ -308,6 +308,15 @@ export function getBirthQuarter(nationalId: string): number | null {
   return Math.floor((month - 1) / 3) + 1;
 }
 
+/**
+ * Return the weekday of birth, `0` for Sunday to `6` for Saturday (as
+ * `Date.getUTCDay()` counts), or `null` for invalid IDs.
+ */
+export function getBirthWeekday(nationalId: string): number | null {
+  const birthDate = tryParseEgyptId(nationalId)?.birthDate;
+  return birthDate ? new Date(`${birthDate}T00:00:00Z`).getUTCDay() : null;
+}
+
 export function getAge(
   nationalId: string,
   referenceDate: Date = new Date(),
