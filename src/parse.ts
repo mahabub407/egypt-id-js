@@ -200,6 +200,11 @@ export function getSerialNumber(nationalId: string): string | null {
   return tryParseEgyptId(nationalId)?.id.slice(9, 12) ?? null;
 }
 
+/** Return the two-digit governorate code (e.g. `'01'` for Cairo), or `null` for invalid IDs. */
+export function getGovernorateCode(nationalId: string): string | null {
+  return tryParseEgyptId(nationalId)?.governorateCode ?? null;
+}
+
 /** Return the birth month (1-12), or `null` for invalid IDs. */
 export function getBirthMonth(nationalId: string): number | null {
   const birthDate = getBirthDate(nationalId);

@@ -10,6 +10,7 @@ export {
   getBirthYear,
   getDaysUntilNextBirthday,
   getGender,
+  getGovernorateCode,
   getNextBirthdayAge,
   getNextBirthdayDate,
   getSerialNumber,

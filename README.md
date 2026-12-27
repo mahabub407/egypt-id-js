@@ -241,6 +241,18 @@ getGender('30508200201241'); // 'female'
 getGender('invalid'); // null
 ```
 
+### `getGovernorateCode(id: string): string | null`
+
+Returns the two-digit governorate code of a valid ID as a string, keeping the leading zero (`'01'` for Cairo, `'88'` for outside Egypt), or `null` instead of throwing when the ID is invalid. Pass it to `getGovernorate` for the name.
+
+```ts
+import { getGovernorate, getGovernorateCode } from '@mohmad-dev/egypt-id-js';
+
+getGovernorateCode('29901150101234'); // '01'
+getGovernorate(getGovernorateCode('29901150101234') ?? ''); // { ar: 'القاهرة', en: 'Cairo' }
+getGovernorateCode('invalid'); // null
+```
+
 ### `isAdult(id: string, minAge?: number, referenceDate?: Date): boolean | null`
 
 Returns `true` if the person encoded in the ID is at least `minAge` full years old (default `18`) as of `referenceDate`, `false` if younger, or `null` instead of throwing when the ID is invalid. Built on `getAge`, so the boundary flips on the exact birthday.
