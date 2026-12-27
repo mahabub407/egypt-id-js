@@ -333,6 +333,26 @@ export function getBirthWeekday(nationalId: string): number | null {
   return birthDate ? new Date(`${birthDate}T00:00:00Z`).getUTCDay() : null;
 }
 
+/**
+ * Return the completed months of age at `referenceDate` (default today), in
+ * UTC, or `null` for invalid IDs. A month is completed once the same day of the
+ * month is reached, so someone born on January 31 completes their first month
+ * on March 1, the same rule `getAge` uses for February 29 birthdays.
+ */
+export function getAgeInMonths(
+  nationalId: string,
+  referenceDate: Date = new Date(),
+): number | null {
+  const birthDate = tryParseEgyptId(nationalId, referenceDate)?.birthDate;
+  if (!birthDate) return null;
+  const year = Number.parseInt(birthDate.slice(0, 4), 10);
+  const month = Number.parseInt(birthDate.slice(5, 7), 10) - 1;
+  const day = Number.parseInt(birthDate.slice(8, 10), 10);
+  let months = (referenceDate.getUTCFullYear() - year) * 12 + (referenceDate.getUTCMonth() - month);
+  if (referenceDate.getUTCDate() < day) months -= 1;
+  return months;
+}
+
 export function getAge(
   nationalId: string,
   referenceDate: Date = new Date(),

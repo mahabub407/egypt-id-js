@@ -240,6 +240,20 @@ isBirthdayToday('29901150101234', '2026-01-16'); // false
 isBirthdayToday('invalid'); // null
 ```
 
+### `getAgeInMonths(id: string, referenceDate?: Date): number | null`
+
+Returns the completed months of age at the reference date (default today), in UTC, or `null` for an invalid ID or a birth date after the reference date. A month is completed once the same day of the month is reached. Someone born on January 31 completes their first month on March 1, the same rule `getAge` uses for February 29 birthdays.
+
+```ts
+import { getAgeInMonths } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated ID fixture, born 1999-01-15
+getAgeInMonths('29901150101234', new Date('1999-02-14')); // 0
+getAgeInMonths('29901150101234', new Date('1999-02-15')); // 1
+getAgeInMonths('29901150101234', new Date('2000-01-15')); // 12
+getAgeInMonths('invalid'); // null
+```
+
 ### `getAge(id: string, referenceDate?: Date): number | null`
 
 Returns the age in full completed years as of `referenceDate` (defaulting to today), or `null` instead of throwing when the ID is invalid. Built on `tryParseEgyptId`, so it increments on the exact birthday rather than on January 1.
