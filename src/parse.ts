@@ -300,6 +300,17 @@ export function wasBornInLeapYear(nationalId: string): boolean | null {
   return year === null ? null : (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
 
+/**
+ * Return `true` when the birth date fell on a Saturday or Sunday, `false` on
+ * any other day, or `null` for invalid IDs.
+ */
+export function isBornOnWeekend(nationalId: string): boolean | null {
+  const birthDate = tryParseEgyptId(nationalId)?.birthDate;
+  if (!birthDate) return null;
+  const day = new Date(`${birthDate}T00:00:00Z`).getUTCDay();
+  return day === 0 || day === 6;
+}
+
 /** Return the birth quarter (1-4), or `null` for invalid IDs. */
 export function getBirthQuarter(nationalId: string): number | null {
   const birthDate = tryParseEgyptId(nationalId)?.birthDate;

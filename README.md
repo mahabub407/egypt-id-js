@@ -121,6 +121,18 @@ wasBornInLeapYear('29901150101234'); // false (1999)
 wasBornInLeapYear('invalid'); // null
 ```
 
+### `isBornOnWeekend(id: string): boolean | null`
+
+Returns `true` when the birth date fell on a Saturday or Sunday and `false` on any other day, or `null` instead of throwing when the ID is invalid.
+
+```ts
+import { isBornOnWeekend } from '@mohmad-dev/egypt-id-js';
+
+isBornOnWeekend('30001150101234'); // true (Saturday, 2000-01-15)
+isBornOnWeekend('30001170101234'); // false (Monday, 2000-01-17)
+isBornOnWeekend('invalid'); // null
+```
+
 ### `getAgeGroup(id: string, referenceDate?: Date): 'child' | 'teen' | 'adult' | 'senior' | null`
 
 Returns `'child'` (under 13), `'teen'` (13-17), `'adult'` (18-59) or `'senior'` (60+) as of `referenceDate` (defaults to today), or `null` instead of throwing when the ID is invalid.

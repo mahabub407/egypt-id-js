@@ -15,6 +15,7 @@ export {
   getSerialNumber,
   isAdult,
   isBirthdayToday,
+  isBornOnWeekend,
   isBornInCentury,
   isValidEgyptId,
   maskEgyptId,
