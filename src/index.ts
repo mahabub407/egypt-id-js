@@ -4,6 +4,7 @@ export {
   getAgeGroup,
   getBirthCentury,
   getBirthDate,
+  getBirthMonthName,
   getBirthDay,
   getBirthMonth,
   getBirthQuarter,
@@ -31,6 +32,7 @@ export {
 export type { EgyptIdAgeGroup, EgyptIdGender, EgyptIdInfo, MaskEgyptIdOptions } from './parse.js';
 export { EGYPT_GOVERNORATES, getGovernorate } from './governorates.js';
 export type { GovernorateInfo } from './governorates.js';
+export type { EgyptIdMonthLocale } from './parse.js';
 
 export { validateEgyptIdDetailed } from './insights.js';
 export type { EgyptIdErrorCode, EgyptIdValidationError, EgyptIdValidationResult } from './insights.js';

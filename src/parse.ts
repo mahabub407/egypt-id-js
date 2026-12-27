@@ -211,6 +211,23 @@ export function getBirthMonth(nationalId: string): number | null {
   return birthDate ? Number.parseInt(birthDate.slice(5, 7), 10) : null;
 }
 
+const MONTH_NAMES = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+} as const;
+
+export type EgyptIdMonthLocale = keyof typeof MONTH_NAMES;
+
+/**
+ * Return the name of the birth month in English (`'en'`, the default) or
+ * Arabic (`'ar'`), or `null` for invalid IDs and other locales.
+ */
+export function getBirthMonthName(nationalId: string, locale: unknown = 'en'): string | null {
+  if (locale !== 'en' && locale !== 'ar') return null;
+  const month = getBirthMonth(nationalId);
+  return month === null ? null : (MONTH_NAMES[locale][month - 1] ?? null);
+}
+
 /** Return the day of the month of birth (1-31), or `null` for invalid IDs. */
 export function getBirthDay(nationalId: string): number | null {
   const birthDate = getBirthDate(nationalId);

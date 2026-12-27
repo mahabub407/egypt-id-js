@@ -157,6 +157,20 @@ getBirthMonth('٢٩٩١٢١٥٠١٠١٢٣٤'); // 12
 getBirthMonth('invalid'); // null
 ```
 
+### `getBirthMonthName(id: string, locale?: 'en' | 'ar'): string | null`
+
+Returns the name of the birth month in English (the default) or Arabic, as used in Egypt. Invalid IDs and any other locale return `null`.
+
+```ts
+import { getBirthMonthName } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated ID fixture, born in January
+getBirthMonthName('29901150101234'); // 'January'
+getBirthMonthName('29901150101234', 'ar'); // 'يناير'
+getBirthMonthName('29901150101234', 'fr'); // null
+getBirthMonthName('invalid'); // null
+```
+
 ### `getBirthQuarter(id: string): number | null`
 
 Returns the quarter of the birth year (1-4), or `null` for an invalid ID.
