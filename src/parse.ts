@@ -381,3 +381,20 @@ export function getAgeGroup(
   if (age < 18) return 'teen';
   return age < 60 ? 'adult' : 'senior';
 }
+
+/**
+ * Count the UTC calendar days from the birth date to `referenceDate` (default
+ * today), or return `null` for invalid IDs, invalid reference dates and birth
+ * dates after the reference date.
+ */
+export function getAgeInDays(
+  nationalId: string,
+  referenceDate: Date | string = new Date(),
+): number | null {
+  const ref = typeof referenceDate === 'string' ? new Date(referenceDate) : referenceDate;
+  if (Number.isNaN(ref.getTime())) return null;
+  const birthDate = getBirthDate(nationalId, ref);
+  if (birthDate === null) return null;
+  const today = Date.UTC(ref.getUTCFullYear(), ref.getUTCMonth(), ref.getUTCDate());
+  return (today - Date.parse(`${birthDate}T00:00:00Z`)) / 86_400_000;
+}

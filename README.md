@@ -145,6 +145,19 @@ getAgeGroup('30508200201241', new Date(Date.UTC(2026, 0, 15))); // 'child'
 getAgeGroup('invalid'); // null
 ```
 
+### `getAgeInDays(id: string, referenceDate?: Date | string): number | null`
+
+Returns the number of UTC calendar days from the birth date to the reference date (`0` on the day of birth). The date defaults to today and can also be passed as a parseable date string. Invalid IDs, invalid reference dates and birth dates after the reference date return `null`.
+
+```ts
+import { getAgeInDays } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated ID fixture
+getAgeInDays('29901150101234', '1999-01-15'); // 0
+getAgeInDays('29901150101234', '2000-01-15'); // 365
+getAgeInDays('invalid'); // null
+```
+
 ### `getBirthMonth(id: string): number | null`
 
 Returns the birth month from 1 (January) to 12 (December), or `null` for an invalid ID.
