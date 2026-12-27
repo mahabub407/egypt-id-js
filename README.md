@@ -218,6 +218,19 @@ getBirthDay('29912010101234'); // 1
 getBirthDay('invalid'); // null
 ```
 
+### `getZodiacSign(id: string): EgyptIdZodiacSign | null`
+
+Returns the Western (tropical) zodiac sign of the birth date in English, such as `'Taurus'`, or `null` for an invalid ID. The signs start on these dates: Aquarius January 20, Pisces February 19, Aries March 21, Taurus April 20, Gemini May 21, Cancer June 21, Leo July 23, Virgo August 23, Libra September 23, Scorpio October 23, Sagittarius November 22 and Capricorn December 22.
+
+```ts
+import { getZodiacSign } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated ID fixtures
+getZodiacSign('29905170101234'); // 'Taurus' (May 17)
+getZodiacSign('29901150101234'); // 'Capricorn' (January 15)
+getZodiacSign('invalid'); // null
+```
+
 ### `getDaysUntilNextBirthday(id: string, referenceDate?: Date | string): number | null`
 
 Returns the number of UTC calendar days to the next birthday (`0` on the birthday itself), or `null` for an invalid ID or reference date. The date defaults to today and can also be passed as a parseable date string. February 29 birthdays are observed on March 1 in non-leap years.

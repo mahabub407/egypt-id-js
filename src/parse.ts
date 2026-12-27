@@ -238,6 +238,52 @@ export function getBirthDay(nationalId: string): number | null {
   return birthDate ? Number.parseInt(birthDate.slice(8, 10), 10) : null;
 }
 
+export type EgyptIdZodiacSign =
+  | 'Capricorn'
+  | 'Aquarius'
+  | 'Pisces'
+  | 'Aries'
+  | 'Taurus'
+  | 'Gemini'
+  | 'Cancer'
+  | 'Leo'
+  | 'Virgo'
+  | 'Libra'
+  | 'Scorpio'
+  | 'Sagittarius';
+
+// The first day of each sign, by month: Aquarius starts on January 20, and so on.
+const ZODIAC_STARTS: ReadonlyArray<readonly [month: number, day: number, sign: EgyptIdZodiacSign]> = [
+  [1, 20, 'Aquarius'],
+  [2, 19, 'Pisces'],
+  [3, 21, 'Aries'],
+  [4, 20, 'Taurus'],
+  [5, 21, 'Gemini'],
+  [6, 21, 'Cancer'],
+  [7, 23, 'Leo'],
+  [8, 23, 'Virgo'],
+  [9, 23, 'Libra'],
+  [10, 23, 'Scorpio'],
+  [11, 22, 'Sagittarius'],
+  [12, 22, 'Capricorn'],
+];
+
+/**
+ * Return the Western (tropical) zodiac sign for the birth date, in English,
+ * or `null` for invalid IDs. Capricorn runs from December 22 to January 19.
+ */
+export function getZodiacSign(nationalId: string): EgyptIdZodiacSign | null {
+  const birthDate = getBirthDate(nationalId);
+  if (!birthDate) return null;
+  const month = Number.parseInt(birthDate.slice(5, 7), 10);
+  const day = Number.parseInt(birthDate.slice(8, 10), 10);
+  let sign: EgyptIdZodiacSign = 'Capricorn';
+  for (const [startMonth, startDay, name] of ZODIAC_STARTS) {
+    if (month > startMonth || (month === startMonth && day >= startDay)) sign = name;
+  }
+  return sign;
+}
+
 /**
  * Count UTC calendar days until the next birthday, or return `null` for
  * invalid IDs or reference dates. February 29 is observed on March 1 in
