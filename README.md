@@ -74,6 +74,20 @@ isBornInCentury('30001010101234', 20); // true
 isBornInCentury('30001010101234', '20'); // false
 ```
 
+### `isBornInGovernorate(id: string, code: unknown): boolean`
+
+Returns whether the ID holder was born in the governorate (the code in digits 8 and 9 of the ID) with the given code. The code can be a two-digit string (`'01'`, also in Arabic-Indic digits) or a number (`1`). Invalid IDs and codes return `false`. `EGYPT_GOVERNORATES` lists the codes.
+
+```ts
+import { isBornInGovernorate } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated ID fixture
+isBornInGovernorate('29901150101234', '01'); // true (Cairo)
+isBornInGovernorate('29901150101234', 1); // true
+isBornInGovernorate('29901150101234', '02'); // false
+isBornInGovernorate('invalid', '01'); // false
+```
+
 ### `getBirthCentury(id: string): 1900 | 2000 | null`
 
 Returns `1900` or `2000` based on the validated birth year. Invalid IDs, including impossible or future birth dates, return `null`.

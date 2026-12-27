@@ -189,6 +189,27 @@ export function isBornInCentury(nationalId: string, century: unknown): boolean {
 }
 
 /**
+ * Return whether the ID holder was born in the governorate with the given
+ * two-digit code (`'01'` or `1` for Cairo). Invalid IDs and codes return false.
+ */
+export function isBornInGovernorate(nationalId: string, code: unknown): boolean {
+  let wanted: string;
+  if (typeof code === 'number') {
+    if (!Number.isInteger(code) || code < 0 || code > 99) return false;
+    wanted = String(code).padStart(2, '0');
+  } else if (typeof code === 'string') {
+    wanted = code
+      .trim()
+      .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+    if (!/^\d{2}$/.test(wanted)) return false;
+  } else {
+    return false;
+  }
+  return tryParseEgyptId(nationalId)?.governorateCode === wanted;
+}
+
+/**
  * Return the three serial digits that precede the gender digit as a string
  * (leading zeros preserved), or `null` for invalid IDs.
  *
