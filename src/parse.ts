@@ -326,6 +326,12 @@ export function getAge(
   return tryParseEgyptId(nationalId, referenceDate)?.age ?? null;
 }
 
+/** Return `true` when the ID holder is male, `false` when female, or `null` for invalid IDs. */
+export function isMale(nationalId: string): boolean | null {
+  const gender = getGender(nationalId);
+  return gender === null ? null : gender === 'male';
+}
+
 /**
  * Return the gender (`'male' | 'female'`) encoded in an Egyptian National ID,
  * or `null` instead of throwing when the ID is invalid.

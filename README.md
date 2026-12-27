@@ -266,6 +266,19 @@ isAdult('29901150101234', 21, new Date(Date.UTC(2020, 0, 14))); // false (custom
 isAdult('invalid'); // null
 ```
 
+### `isMale(id: string): boolean | null`
+
+Returns `true` when the ID holder is male and `false` when female (built on `getGender`), or `null` instead of throwing when the ID is invalid.
+
+```ts
+import { isMale } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated ID fixtures
+isMale('29901150101234'); // true
+isMale('29901150101244'); // false
+isMale('invalid'); // null
+```
+
 ### `parseEgyptIdBatch(ids: string[], referenceDate?: Date): Array<EgyptIdInfo | null>`
 
 Parses multiple IDs in order. Invalid IDs produce `null` in their position instead of throwing.
