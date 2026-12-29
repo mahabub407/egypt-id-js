@@ -25,6 +25,7 @@ export {
   isAdult,
   isBirthdayToday,
   isBornOnDayOfMonth,
+  isBornInMonth,
   isBornOnWeekend,
   isBornInGovernorate,
   isBornInCentury,

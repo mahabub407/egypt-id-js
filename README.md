@@ -458,6 +458,21 @@ isBornOnDayOfMonth('invalid', 15); // false
 isBornOnDayOfMonth('29901150101234', 32); // false
 ```
 
+### `isBornInMonth(id: string, month: unknown): boolean`
+
+Returns `true` when the ID is valid and the birth month equals `month` (1 for January to 12 for December), and `false` for other months, invalid IDs, or invalid month values. It never throws.
+
+```ts
+import { isBornInMonth } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated IDs, for demonstration only.
+isBornInMonth('29901150101234', 1); // true (1999-01-15)
+isBornInMonth('29901150101234', 2); // false
+isBornInMonth('invalid', 1); // false
+isBornInMonth('29901150101234', 13); // false
+isBornInMonth('29901150101234', '1'); // false (month must be a number)
+```
+
 ### `getAgeGroup(id: string, referenceDate?: Date): 'child' | 'teen' | 'adult' | 'senior' | null`
 
 Returns `'child'` (under 13), `'teen'` (13-17), `'adult'` (18-59) or `'senior'` (60+) as of `referenceDate` (defaults to today), or `null` instead of throwing when the ID is invalid.

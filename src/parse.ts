@@ -623,3 +623,13 @@ export function isBornOnDayOfMonth(nationalId: string, day: number): boolean {
   const birthDay = getBirthDay(nationalId);
   return birthDay !== null && birthDay === day;
 }
+
+/**
+ * Return `true` when the National ID is valid and the birth month equals
+ * `month` (an integer from 1 for January to 12 for December). Invalid IDs and
+ * invalid months, including non-numbers, return `false` instead of throwing.
+ */
+export function isBornInMonth(nationalId: string, month: unknown): boolean {
+  if (typeof month !== 'number' || !Number.isInteger(month) || month < 1 || month > 12) return false;
+  return getBirthMonth(nationalId) === month;
+}
