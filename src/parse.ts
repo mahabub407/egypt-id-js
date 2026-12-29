@@ -660,3 +660,53 @@ export function isBornBefore(nationalId: string, date: unknown): boolean {
   const birthDate = getBirthDate(nationalId);
   return birthDate !== null && birthDate < day;
 }
+
+/** The broad region of a birth governorate, returned by `getGovernorateRegion`. */
+export type EgyptIdGovernorateRegion = 'greater-cairo' | 'delta' | 'upper-egypt' | 'canal' | 'frontier';
+
+/**
+ * Governorate code to broad region. Greater Cairo is the capital and the two
+ * governorates around it; the Canal is the three Suez Canal governorates; the
+ * frontier is the five governorates on Egypt's borders; Alexandria counts as
+ * Delta (Lower Egypt). Code 88 (born outside Egypt) has no region.
+ */
+const GOVERNORATE_REGIONS: Readonly<Record<string, EgyptIdGovernorateRegion>> = Object.freeze({
+  '01': 'greater-cairo', // Cairo
+  '21': 'greater-cairo', // Giza
+  '14': 'greater-cairo', // Qalyubia
+  '02': 'delta', // Alexandria
+  '11': 'delta', // Damietta
+  '12': 'delta', // Dakahlia
+  '13': 'delta', // Sharqia
+  '15': 'delta', // Kafr El Sheikh
+  '16': 'delta', // Gharbia
+  '17': 'delta', // Monufia
+  '18': 'delta', // Beheira
+  '03': 'canal', // Port Said
+  '04': 'canal', // Suez
+  '19': 'canal', // Ismailia
+  '22': 'upper-egypt', // Beni Suef
+  '23': 'upper-egypt', // Fayoum
+  '24': 'upper-egypt', // Minya
+  '25': 'upper-egypt', // Assiut
+  '26': 'upper-egypt', // Sohag
+  '27': 'upper-egypt', // Qena
+  '28': 'upper-egypt', // Aswan
+  '29': 'upper-egypt', // Luxor
+  '31': 'frontier', // Red Sea
+  '32': 'frontier', // New Valley
+  '33': 'frontier', // Matrouh
+  '34': 'frontier', // North Sinai
+  '35': 'frontier', // South Sinai
+});
+
+/**
+ * Return the broad region of the birth governorate: `'greater-cairo'`,
+ * `'delta'`, `'upper-egypt'`, `'canal'` or `'frontier'`. Returns `null` for
+ * invalid IDs and for code 88 (born outside Egypt), which has no region.
+ */
+export function getGovernorateRegion(nationalId: string): EgyptIdGovernorateRegion | null {
+  const code = getGovernorateCode(nationalId);
+  if (code === null || !Object.prototype.hasOwnProperty.call(GOVERNORATE_REGIONS, code)) return null;
+  return GOVERNORATE_REGIONS[code] ?? null;
+}

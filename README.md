@@ -740,6 +740,32 @@ getGovernorate(getGovernorateCode('29901150101234') ?? ''); // { ar: 'القاه
 getGovernorateCode('invalid'); // null
 ```
 
+### `getGovernorateRegion(id: string): EgyptIdGovernorateRegion | null`
+
+Returns the broad region of the birth governorate: `'greater-cairo'`, `'delta'`, `'upper-egypt'`, `'canal'` or `'frontier'`. Returns `null` for invalid IDs and for code `88` (born outside Egypt), which has no region.
+
+```ts
+import { getGovernorateRegion } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated IDs, for demonstration only.
+getGovernorateRegion('29901150101234'); // 'greater-cairo' (01, Cairo)
+getGovernorateRegion('29901150201234'); // 'delta' (02, Alexandria)
+getGovernorateRegion('29901152501234'); // 'upper-egypt' (25, Assiut)
+getGovernorateRegion('invalid'); // null
+```
+
+The mapping, so it can be reviewed:
+
+| Region | Governorates (code) |
+| --- | --- |
+| `greater-cairo` | Cairo (01), Giza (21), Qalyubia (14) |
+| `delta` | Alexandria (02), Damietta (11), Dakahlia (12), Sharqia (13), Kafr El Sheikh (15), Gharbia (16), Monufia (17), Beheira (18) |
+| `canal` | Port Said (03), Suez (04), Ismailia (19) |
+| `upper-egypt` | Beni Suef (22), Fayoum (23), Minya (24), Assiut (25), Sohag (26), Qena (27), Aswan (28), Luxor (29) |
+| `frontier` | Red Sea (31), New Valley (32), Matrouh (33), North Sinai (34), South Sinai (35) |
+
+Greater Cairo is the capital and the two governorates around it, and the frontier governorates are the five on Egypt's borders. Alexandria is counted with the Delta (Lower Egypt).
+
 ### `isAdult(id: string, minAge?: number, referenceDate?: Date): boolean | null`
 
 Returns `true` if the person encoded in the ID is at least `minAge` full years old (default `18`) as of `referenceDate`, `false` if younger, or `null` instead of throwing when the ID is invalid. Built on `getAge`, so the boundary flips on the exact birthday.
