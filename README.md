@@ -473,6 +473,21 @@ isBornInMonth('29901150101234', 13); // false
 isBornInMonth('29901150101234', '1'); // false (month must be a number)
 ```
 
+### `isBornBefore(id: string, date: Date | string): boolean`
+
+Returns `true` when the ID is valid and the birth date is strictly before `date`. `date` is a `Date`, compared by its UTC calendar day, or a `YYYY-MM-DD` string. Being born on that day returns `false`, and so do invalid IDs and invalid dates. It never throws.
+
+```ts
+import { isBornBefore } from '@mohmad-dev/egypt-id-js';
+
+// Fabricated IDs, for demonstration only.
+isBornBefore('29901150101234', '2000-01-01'); // true (born 1999-01-15)
+isBornBefore('29901150101234', '1999-01-15'); // false (same day)
+isBornBefore('29901150101234', new Date(Date.UTC(1999, 0, 16))); // true
+isBornBefore('invalid', '2000-01-01'); // false
+isBornBefore('29901150101234', '2000-02-30'); // false (not a real date)
+```
+
 ### `getAgeGroup(id: string, referenceDate?: Date): 'child' | 'teen' | 'adult' | 'senior' | null`
 
 Returns `'child'` (under 13), `'teen'` (13-17), `'adult'` (18-59) or `'senior'` (60+) as of `referenceDate` (defaults to today), or `null` instead of throwing when the ID is invalid.

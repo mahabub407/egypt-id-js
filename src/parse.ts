@@ -633,3 +633,30 @@ export function isBornInMonth(nationalId: string, month: unknown): boolean {
   if (typeof month !== 'number' || !Number.isInteger(month) || month < 1 || month > 12) return false;
   return getBirthMonth(nationalId) === month;
 }
+
+/**
+ * Resolve the date for `isBornBefore` as `YYYY-MM-DD`: a valid `Date` (its UTC
+ * calendar day) or a `YYYY-MM-DD` string naming a real day. Anything else is `null`.
+ */
+function resolveCalendarDay(date: unknown): string | null {
+  if (date instanceof Date) {
+    if (Number.isNaN(date.getTime())) return null;
+    return date.toISOString().slice(0, 10);
+  }
+  if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const parsed = new Date(`${date}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date ? date : null;
+}
+
+/**
+ * Return `true` when the National ID is valid and the birth date is strictly
+ * before `date`, a `Date` (compared by its UTC calendar day) or a `YYYY-MM-DD`
+ * string. Being born on that day returns `false`, and so do invalid IDs and
+ * invalid dates. It never throws.
+ */
+export function isBornBefore(nationalId: string, date: unknown): boolean {
+  const day = resolveCalendarDay(date);
+  if (day === null) return false;
+  const birthDate = getBirthDate(nationalId);
+  return birthDate !== null && birthDate < day;
+}
